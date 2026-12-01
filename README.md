@@ -1,6 +1,6 @@
-# IT3060 – Tic-Tac-Toe Player
+# IT3160E – Tic-Tac-Toe Player
 
-This IT3060 course project is a 3×3 Tic-Tac-Toe game in which a human player can face an AI opponent. The planned AI strategies are a random baseline, Minimax, Minimax with alpha-beta pruning, and depth-limited Minimax with a heuristic evaluation function.
+This IT3160E course project is a 3×3 Tic-Tac-Toe game in which a human player can face an AI opponent. The planned AI strategies are a random baseline, Minimax, Minimax with alpha-beta pruning, and depth-limited Minimax with a heuristic evaluation function.
 
 ## Game Rules
 
