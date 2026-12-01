@@ -1,7 +1,7 @@
 from math import log, sqrt
 
 from game.MCTs.node import Node
-from game.MCTs.HumanFirst.rollout import rollout
+from game.MCTs.rollout import rollout
 
 
 def uct_score(child, exploration):

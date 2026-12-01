@@ -1,5 +1,5 @@
 from random import choice
-from game.MCTs.HumanFirst.moves import apply_move, legal_moves
+from game.MCTs.moves import apply_move, legal_moves
 
 class Node:
     def __init__(self, position, next_player, parent=None, move=None):
