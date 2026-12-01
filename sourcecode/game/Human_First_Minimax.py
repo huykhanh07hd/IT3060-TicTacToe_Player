@@ -128,7 +128,7 @@ def play_game():
     current_turn = HUMAN
 
     print("=== TIC-TAC-TOE 5x5 (4-IN-A-ROW) - MỨC EASY ===")
-    print("Bạn là 'O' (đi trước) | AI là 'X' (đi sau)")
+    print("Bạn là 'X' (đi trước) | AI là 'O' (đi sau)")
     print_board(board)
 
     while True:
