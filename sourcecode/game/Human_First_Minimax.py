@@ -2,8 +2,8 @@ import random
 
 BOARD_SIZE = 5
 WIN_LEN = 4
-AI = 'X'
-HUMAN = 'O'
+AI = 'O'
+HUMAN = 'X'
 EMPTY = '.'
 
 # Tạo sẵn danh sách 28 cửa sổ gồm 4 ô liên tiếp (ngang, dọc, chéo) trên bàn 5x5
