@@ -1,4 +1,4 @@
-from game.AI_first_MCTS import check_winner
+from game.Prepare_MCTS import check_winner
 
 def legal_moves(position):
     if check_winner(position) is not None:
