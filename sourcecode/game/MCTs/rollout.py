@@ -1,7 +1,7 @@
 from random import choice
 
 from game.AI_first_MCTS import check_winner
-from game.MCTs.HumanFirst.moves import apply_move, legal_moves
+from game.MCTs.moves import apply_move, legal_moves
 
 def rollout(position, player):
     while True:
