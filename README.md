@@ -1,21 +1,21 @@
 # IT3060 – Tic-Tac-Toe Player
 
-Dự án môn IT3060 xây dựng trò chơi Tic-Tac-Toe (cờ ca-rô 3×3) để người chơi đấu với AI. Nhóm dự kiến triển khai Random làm đối thủ cơ sở, Minimax, Alpha-Beta và Minimax giới hạn độ sâu dùng hàm đánh giá heuristic.
+This IT3060 course project is a 3×3 Tic-Tac-Toe game in which a human player can face an AI opponent. The planned AI strategies are a random baseline, Minimax, Minimax with alpha-beta pruning, and depth-limited Minimax with a heuristic evaluation function.
 
-## Luật chơi
+## Game Rules
 
-1. Bàn cờ gồm 3 hàng và 3 cột. Hai bên lần lượt đánh X hoặc O vào một ô trống. X luôn đi trước.
-2. Bên đầu tiên có 3 ký hiệu của mình liên tiếp trên một hàng, một cột hoặc một đường chéo sẽ thắng.
-3. Nếu cả 9 ô đã được đánh mà chưa có bên thắng, ván đấu hòa. Ván kết thúc ngay khi có kết quả.
+1. The board has three rows and three columns. Players take turns placing their symbol (X or O) in an empty cell. X always goes first.
+2. The first player to place three of their symbols in a row, column, or diagonal wins.
+3. If all nine cells are filled and neither player has won, the game ends in a draw. Play stops as soon as there is a winner or a draw.
 
-## Cấu trúc thư mục
+## Repository Structure
 
-- `design/` — Sơ đồ và tài liệu thiết kế.
-- `presentation/` — Slide thuyết trình.
-- `report/` — Báo cáo và kết quả đánh giá.
-- `sourcecode/` — Mã nguồn chương trình.
-- `sourcecode/game/` — Nơi nhóm sẽ viết mã xử lý bàn cờ, lượt đi, nước đi hợp lệ và kết quả thắng hoặc hòa.
+- `design/` — Diagrams and design documents.
+- `presentation/` — Presentation slides.
+- `report/` — Project report and evaluation results.
+- `sourcecode/` — Application source code.
+- `sourcecode/game/` — Game logic, including the board, turn order, legal moves, and win or draw detection.
 
-## Trạng thái
+## Project Status
 
-Repo hiện có khung thư mục. Nhóm sẽ bổ sung hướng dẫn chạy khi có bản chơi được.
+The repository currently contains the initial folder structure. Setup and run instructions will be added once a playable version is available.
