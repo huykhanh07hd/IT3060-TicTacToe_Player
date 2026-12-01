@@ -1,7 +1,7 @@
 import random
 
-SIZE = 5 // bảng kích thước 5x5
-WIN_LEN = 4 // độ dài dây để chiến thắng
+SIZE = 5      # bảng kích thước 5x5
+WIN_LEN = 4   # độ dài dây để chiến thắng
 
 def create_board():
     return [' ' for _ in range(SIZE * SIZE)]
@@ -39,16 +39,16 @@ def get_all_windows():
             windows.append([(r + k) * SIZE + c for k in range(WIN_LEN)])
 
     # Đường chéo chính (xuống phải)
-    windows.append([0, 6, 12, 18]);
-    windows.append([6, 12, 18, 24]);
-    windows.append([1, 7, 13, 19]);
-    windows.append([5, 11, 17, 23]);
+    windows.append([0, 6, 12, 18])
+    windows.append([6, 12, 18, 24])
+    windows.append([1, 7, 13, 19])
+    windows.append([5, 11, 17, 23])
 
     # Đường chéo phụ (xuống trái)
-    windows.append([4, 8, 12, 16]);
-    windows.append([8, 12, 16, 20]);
-    windows.append([3, 7, 11, 15]);
-    windows.append([9, 13, 17, 21]);
+    windows.append([4, 8, 12, 16])
+    windows.append([8, 12, 16, 20])
+    windows.append([3, 7, 11, 15])
+    windows.append([9, 13, 17, 21])
 
     return windows
 
@@ -68,7 +68,6 @@ def evaluate_window(vals):
     x_count = vals.count('X')
     o_count = vals.count('O')
 
-    # Nếu đoạn 4 ô có cả X và O thì không ai có thể tạo dây 4 ở đoạn này
     if x_count > 0 and o_count > 0:
         return 0
 
@@ -97,21 +96,18 @@ def evaluate_board(b):
     """Tổng điểm toàn bàn cờ: X muốn điểm cao (+), O muốn điểm thấp (-)."""
     score = 0
     for win in WINDOWS:
-        # win là lấy từng mảng chứa các ô trong dây 4
-        # cộng tất cả các giá trị của các dây độ dài 4
         score += evaluate_window([b[idx] for idx in win])
     return score
 
 def minimax(b, depth, is_maximizing, alpha, beta):
     result = check_winner(b)
     if result == 'X':
-        return 100000 + depth   # Thắng sớm càng được điểm cao
+        return 100000 + depth
     if result == 'O':
-        return -100000 - depth  # Thua muộn đỡ mất điểm hơn
+        return -100000 - depth
     if result == 'Tie':
         return 0
 
-    # Chạm giới hạn độ sâu -> dùng hàm lượng giá đánh giá thế cờ hiện tại
     if depth == 0:
         return evaluate_board(b)
 
@@ -145,19 +141,19 @@ def ai_move(b, max_depth=3, random_rate=0.25):
     if not empty_cells:
         return -1
 
-    # 25% (nằm trong 20-30%) đi ngẫu nhiên
+    # 25% đi ngẫu nhiên
     if random.random() < random_rate:
         return random.choice(empty_cells)
 
-    # 75% (nằm trong 70-80%) dùng Minimax Alpha-Beta với độ sâu 3
-    best_score = float('inf')
+    # 75% dùng Minimax Alpha-Beta (AI là X nên tối đa hóa điểm)
+    best_score = -float('inf')
     best_move = empty_cells[0]
 
     for i in empty_cells:
-        b[i] = 'O'
-        score = minimax(b, max_depth - 1, True, -float('inf'), float('inf'))
+        b[i] = 'X'
+        score = minimax(b, max_depth - 1, False, -float('inf'), float('inf'))
         b[i] = ' '
-        if score < best_score:
+        if score > best_score:
             best_score = score
             best_move = i
 
@@ -166,16 +162,29 @@ def ai_move(b, max_depth=3, random_rate=0.25):
 def play_game():
     board = create_board()
     print("--- CHÀO MỪNG ĐẾN VỚI CARO 5x5 (4 LIÊN TIẾP THẮNG) ---")
-    print("Bạn là [X], AI là [O] (Medium: ~25% Random, ~75% Minimax Alpha-Beta, depth=3).")
-    print("Bạn đi trước.")
+    print("AI là [X] (đi trước), Bạn là [O] (Medium: ~25% Random, ~75% Minimax Alpha-Beta, depth=3).")
     print_guide()
 
     while True:
+        print("AI (X) đang suy nghĩ...")
+        ai_choice = ai_move(board, max_depth=3, random_rate=0.25)
+        board[ai_choice] = 'X'
+        print(f"AI đã đánh vào ô số {ai_choice}")
+        print_board(board)
+
+        winner = check_winner(board)
+        if winner is not None:
+            if winner == 'Tie':
+                print("Trận đấu hòa!")
+            else:
+                print(f"Chúc mừng AI ({winner}) đã chiến thắng!")
+            break
+
         while True:
             try:
-                move = int(input("Lượt bạn đi! Vui lòng chọn một số nguyên từ 0 đến 24: "))
+                move = int(input("Lượt bạn đi (O)! Vui lòng chọn một số nguyên từ 0 đến 24: "))
                 if 0 <= move < SIZE * SIZE and board[move] == ' ':
-                    board[move] = 'X'
+                    board[move] = 'O'
                     break
                 else:
                     print("Ô không hợp lệ hoặc đã có người đánh, hãy chọn ô trống từ 0 đến 24!")
@@ -192,18 +201,5 @@ def play_game():
                 print(f"Chúc mừng người chơi ({winner}) đã chiến thắng!")
             break
 
-        print("AI (O) đang suy nghĩ...")
-        ai_choice = ai_move(board, max_depth=3, random_rate=0.25)
-        board[ai_choice] = 'O'
-        print(f"AI đã đánh vào ô số {ai_choice}")
-        print_board(board)
-
-        winner = check_winner(board)
-        if winner is not None:
-            if winner == 'Tie':
-                print("Trận đấu hòa!")
-            else:
-                print(f"Chúc mừng AI ({winner}) đã chiến thắng!")
-            break
-
-play_game()
+if __name__ == "__main__":
+    play_game()
