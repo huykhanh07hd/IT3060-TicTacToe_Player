@@ -1,7 +1,7 @@
 import random
 
-SIZE = 5 // bảng kích thước 5x5
-WIN_LEN = 4 // độ dài dây để chiến thắng
+SIZE = 5 # bảng kích thước 5x5
+WIN_LEN = 4 # độ dài dây để chiến thắng
 
 def create_board():
     return [' ' for _ in range(SIZE * SIZE)]
