@@ -39,16 +39,16 @@ def get_all_windows():
             windows.append([(r + k) * SIZE + c for k in range(WIN_LEN)])
 
     # Đường chéo chính (xuống phải)
-    window.append([0, 6, 12, 18]);
-    window.append([6, 12, 18, 24]);
-    window.append([1, 7, 13, 19]);
-    window.append([5, 11, 17, 23]);
+    windows.append([0, 6, 12, 18]);
+    windows.append([6, 12, 18, 24]);
+    windows.append([1, 7, 13, 19]);
+    windows.append([5, 11, 17, 23]);
 
     # Đường chéo phụ (xuống trái)
-    window.append([4, 8, 12, 16]);
-    window.append([8, 12, 16, 20]);
-    window.append([3, 7, 11, 15]);
-    window.append([9, 13, 17, 21]);
+    windows.append([4, 8, 12, 16]);
+    windows.append([8, 12, 16, 20]);
+    windows.append([3, 7, 11, 15]);
+    windows.append([9, 13, 17, 21]);
 
     return windows
 
