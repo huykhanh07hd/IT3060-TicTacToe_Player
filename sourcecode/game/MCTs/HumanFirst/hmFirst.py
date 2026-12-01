@@ -1,5 +1,5 @@
 from game.AI_first_MCTS import SIZE, check_winner, print_board, print_guide
-from game.MCTs.HumanFirst.moves import apply_move, legal_moves
+from game.MCTs.moves import apply_move, legal_moves
 from game.MCTs.mcts import choose_move
 
 
